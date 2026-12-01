@@ -72,6 +72,11 @@ button {
   margin: 4px 2px;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .primary {
   background: #d6b56d;
   color: #171717;
@@ -91,7 +96,7 @@ button {
   display: none !important;
 }
 
-#status {
+#status, #loginStatus {
   margin: 12px 0;
   color: #d6b56d;
   font-size: 13px;
@@ -133,6 +138,22 @@ button {
   margin-bottom: 10px;
 }
 
+#roleInfo {
+  display: inline-block;
+  background: #30384b;
+  color: #e0c27f;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+.empty {
+  color: #aab0c0;
+  text-align: center;
+  padding: 20px;
+}
+
 @media(max-width: 480px) {
   body { padding: 12px; }
   .card { padding: 15px; }
@@ -146,68 +167,86 @@ button {
 <header>
   <h1>DATABASE INVENTARIS</h1>
   <p>Sistem pengelolaan data barang online</p>
+  <div id="roleInfo">PENGUNJUNG</div>
 </header>
 
-<div id="loginSection" class="card">
-  <h2>Login Administrator</h2>
+<!-- LOGIN ADMIN -->
+<div class="card">
+  <div id="visitorPanel">
+    <h2>Akses Administrator</h2>
+    <p class="small">
+      Pengunjung dapat melihat data inventaris tanpa login.
+      Login diperlukan untuk mengelola data.
+    </p>
 
-  <input type="email" id="email" placeholder="Email">
-  <input type="password" id="password" placeholder="Password">
+    <button class="primary" id="showLoginBtn">
+      LOGIN ADMIN
+    </button>
+  </div>
 
-  <button class="primary" id="loginBtn">LOGIN</button>
-  <p id="loginStatus"></p>
-</div>
+  <div id="loginPanel" class="hidden">
+    <h2>Login Administrator</h2>
 
-<div id="appSection" class="hidden">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
 
-  <div class="card">
+    <button class="primary" id="loginBtn">LOGIN</button>
+    <button class="secondary" id="cancelLoginBtn">BATAL</button>
+
+    <p id="loginStatus"></p>
+  </div>
+
+  <div id="adminInfo" class="hidden">
     <h2>Administrator</h2>
     <p id="userInfo"></p>
     <button class="danger" id="logoutBtn">LOGOUT</button>
   </div>
-
-  <div class="card">
-    <h2 id="formTitle">Tambah Barang</h2>
-
-    <form id="itemForm">
-      <input type="hidden" id="editId">
-
-      <label>Nama Barang</label>
-      <input id="namaBarang" required placeholder="Contoh: Meja">
-
-      <label>Kode Barang</label>
-      <input id="kodeBarang" required placeholder="Contoh: BRG001">
-
-      <label>Stok</label>
-      <input id="stok" type="number" min="0" step="any" required placeholder="Jumlah stok">
-
-      <label>Kondisi</label>
-      <select id="kondisi" required>
-        <option value="">Pilih kondisi</option>
-        <option value="Baik">Baik</option>
-        <option value="Rusak Ringan">Rusak Ringan</option>
-        <option value="Rusak Berat">Rusak Berat</option>
-      </select>
-
-      <button type="submit" class="primary" id="saveBtn">
-        SIMPAN BARANG
-      </button>
-
-      <button type="button" class="secondary hidden" id="cancelBtn">
-        BATAL EDIT
-      </button>
-    </form>
-
-    <p id="status"></p>
-  </div>
-
-  <div class="card">
-    <h2>Daftar Inventaris</h2>
-    <p class="small" id="totalBarang">Memuat data...</p>
-    <div id="listBarang"></div>
-  </div>
-
 </div>
+
+<!-- FORM BARANG: ADMIN SAJA -->
+<div id="adminPanel" class="card hidden">
+  <h2 id="formTitle">Tambah Barang</h2>
+
+  <form id="itemForm">
+    <input type="hidden" id="editId">
+
+    <label>Nama Barang</label>
+    <input id="namaBarang" required placeholder="Contoh: Meja">
+
+    <label>Kode Barang</label>
+    <input id="kodeBarang" required placeholder="Contoh: BRG001">
+
+    <label>Stok</label>
+    <input id="stok" type="number" min="0" step="any"
+      required placeholder="Jumlah stok">
+
+    <label>Kondisi</label>
+    <select id="kondisi" required>
+      <option value="">Pilih kondisi</option>
+      <option value="Baik">Baik</option>
+      <option value="Rusak Ringan">Rusak Ringan</option>
+      <option value="Rusak Berat">Rusak Berat</option>
+    </select>
+
+    <button type="submit" class="primary" id="saveBtn">
+      SIMPAN BARANG
+    </button>
+
+    <button type="button" class="secondary hidden" id="cancelBtn">
+      BATAL EDIT
+    </button>
+  </form>
+
+  <p id="status"></p>
+</div>
+
+<!-- DAFTAR INVENTARIS: SEMUA ORANG -->
+<div class="card">
+  <h2>Daftar Inventaris</h2>
+  <p class="small" id="totalBarang">Memuat data...</p>
+  <div id="listBarang"></div>
+</div>
+
 </div>
 
 <script type="module">
@@ -245,6 +284,14 @@ const firebaseConfig = {
   measurementId: "G-Z1VQWV5364"
 };
 
+// DAFTAR UID ADMIN
+// Tambahkan UID anggota kelompok di sini.
+const ADMIN_UIDS = [
+  "zUlcIqzy6nPBGo3PQUT1d7CzJLe2",
+  "UID_ADMIN_2",
+  "UID_ADMIN_3"
+];
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -253,41 +300,101 @@ const barangRef = collection(db, "inventaris");
 
 const $ = id => document.getElementById(id);
 
+let isAdmin = false;
+
 function status(pesan) {
   $("status").textContent = pesan;
 }
 
-// LOGIN
+// TAMPILAN PENGUNJUNG
+function tampilkanPengunjung() {
+  isAdmin = false;
+
+  $("roleInfo").textContent = "PENGUNJUNG";
+  $("visitorPanel").classList.remove("hidden");
+  $("loginPanel").classList.add("hidden");
+  $("adminInfo").classList.add("hidden");
+  $("adminPanel").classList.add("hidden");
+
+  tampilkanBarang();
+}
+
+// TAMPILAN ADMIN
+function tampilkanAdmin(user) {
+  isAdmin = true;
+
+  $("roleInfo").textContent = "ADMINISTRATOR";
+  $("visitorPanel").classList.add("hidden");
+  $("loginPanel").classList.add("hidden");
+  $("adminInfo").classList.remove("hidden");
+  $("adminPanel").classList.remove("hidden");
+
+  $("userInfo").textContent =
+    "Login sebagai: " + user.email;
+
+  tampilkanBarang();
+}
+
+// BUKA LOGIN
+$("showLoginBtn").addEventListener("click", () => {
+  $("loginPanel").classList.remove("hidden");
+  $("visitorPanel").classList.add("hidden");
+  $("loginStatus").textContent = "";
+});
+
+// BATAL LOGIN
+$("cancelLoginBtn").addEventListener("click", () => {
+  $("loginPanel").classList.add("hidden");
+  $("visitorPanel").classList.remove("hidden");
+});
+
+// LOGIN ADMIN
 $("loginBtn").addEventListener("click", async () => {
   const email = $("email").value.trim();
   const password = $("password").value;
 
+  if (!email || !password) {
+    $("loginStatus").textContent =
+      "Masukkan email dan password.";
+    return;
+  }
+
+  $("loginBtn").disabled = true;
   $("loginStatus").textContent = "Memproses login...";
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
-    $("loginStatus").textContent = "";
+    const hasil = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if (!ADMIN_UIDS.includes(hasil.user.uid)) {
+      await signOut(auth);
+
+      $("loginStatus").textContent =
+        "Akun ini belum terdaftar sebagai administrator.";
+    }
+
   } catch (error) {
-    $("loginStatus").textContent = "Login gagal: " + error.message;
+    $("loginStatus").textContent =
+      "Login gagal: " + error.message;
+  } finally {
+    $("loginBtn").disabled = false;
   }
 });
 
-// STATUS LOGIN
+// STATUS AUTENTIKASI
 onAuthStateChanged(auth, user => {
-  if (user) {
-    $("loginSection").classList.add("hidden");
-    $("appSection").classList.remove("hidden");
-    $("userInfo").textContent = "Login sebagai: " + user.email;
-    tampilkanBarang();
+  if (user && ADMIN_UIDS.includes(user.uid)) {
+    tampilkanAdmin(user);
   } else {
-    $("loginSection").classList.remove("hidden");
-    $("appSection").classList.add("hidden");
+    tampilkanPengunjung();
   }
 });
 
 // LOGOUT
 $("logoutBtn").addEventListener("click", async () => {
   await signOut(auth);
+  $("password").value = "";
 });
 
 // RESET FORM
@@ -305,7 +412,7 @@ $("cancelBtn").addEventListener("click", resetForm);
 $("itemForm").addEventListener("submit", async e => {
   e.preventDefault();
 
-  if (!auth.currentUser) return;
+  if (!isAdmin || !auth.currentUser) return;
 
   const data = {
     NamaBarang: $("namaBarang").value.trim(),
@@ -314,9 +421,13 @@ $("itemForm").addEventListener("submit", async e => {
     Kondisi: $("kondisi").value
   };
 
-  if (!data.NamaBarang || !data.KodeBarang ||
-      !data.Kondisi || !Number.isFinite(data.Stok) ||
-      data.Stok < 0) {
+  if (
+    !data.NamaBarang ||
+    !data.KodeBarang ||
+    !data.Kondisi ||
+    !Number.isFinite(data.Stok) ||
+    data.Stok < 0
+  ) {
     status("Periksa kembali data barang.");
     return;
   }
@@ -326,7 +437,9 @@ $("itemForm").addEventListener("submit", async e => {
 
   try {
     if (editId) {
-      await updateDoc(doc(db, "inventaris", editId), data);
+      await updateDoc(
+        doc(db, "inventaris", editId), data
+      );
       status("Data berhasil diperbarui!");
     } else {
       await addDoc(barangRef, data);
@@ -343,10 +456,10 @@ $("itemForm").addEventListener("submit", async e => {
   }
 });
 
-// MEMBACA DATA
+// MEMBACA DATA: PENGUNJUNG DAN ADMIN
 async function tampilkanBarang() {
   $("listBarang").innerHTML = "Memuat data...";
-  
+
   try {
     const hasil = await getDocs(
       query(barangRef, orderBy("NamaBarang"))
@@ -357,7 +470,8 @@ async function tampilkanBarang() {
       "Total barang: " + hasil.size;
 
     if (hasil.empty) {
-      $("listBarang").textContent = "Belum ada barang.";
+      $("listBarang").innerHTML =
+        '<p class="empty">Belum ada barang.</p>';
       return;
     }
 
@@ -370,29 +484,44 @@ async function tampilkanBarang() {
       judul.textContent = data.NamaBarang || "-";
 
       const kode = document.createElement("p");
-      kode.textContent = "Kode: " + (data.KodeBarang || "-");
+      kode.textContent =
+        "Kode: " + (data.KodeBarang || "-");
 
       const stok = document.createElement("p");
-      stok.textContent = "Stok: " + (data.Stok ?? 0);
+      stok.textContent =
+        "Stok: " + (data.Stok ?? 0);
 
       const kondisi = document.createElement("p");
-      kondisi.textContent = "Kondisi: " + (data.Kondisi || "-");
+      kondisi.textContent =
+        "Kondisi: " + (data.Kondisi || "-");
 
-      const actions = document.createElement("div");
-      actions.className = "actions";
+      div.append(judul, kode, stok, kondisi);
 
-      const edit = document.createElement("button");
-      edit.className = "secondary";
-      edit.textContent = "EDIT";
-      edit.addEventListener("click", () => editBarang(dokumen.id, data));
+      // TOMBOL HANYA UNTUK ADMIN
+      if (isAdmin) {
+        const actions = document.createElement("div");
+        actions.className = "actions";
 
-      const hapus = document.createElement("button");
-      hapus.className = "danger";
-      hapus.textContent = "HAPUS";
-      hapus.addEventListener("click", () => hapusBarang(dokumen.id));
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "EDIT";
 
-      actions.append(edit, hapus);
-      div.append(judul, kode, stok, kondisi, actions);
+        edit.addEventListener("click", () => {
+          editBarang(dokumen.id, data);
+        });
+
+        const hapus = document.createElement("button");
+        hapus.className = "danger";
+        hapus.textContent = "HAPUS";
+
+        hapus.addEventListener("click", () => {
+          hapusBarang(dokumen.id);
+        });
+
+        actions.append(edit, hapus);
+        div.appendChild(actions);
+      }
+
       $("listBarang").appendChild(div);
     });
 
@@ -404,6 +533,8 @@ async function tampilkanBarang() {
 
 // EDIT
 function editBarang(id, data) {
+  if (!isAdmin) return;
+
   $("editId").value = id;
   $("namaBarang").value = data.NamaBarang || "";
   $("kodeBarang").value = data.KodeBarang || "";
@@ -414,24 +545,34 @@ function editBarang(id, data) {
   $("saveBtn").textContent = "UPDATE BARANG";
   $("cancelBtn").classList.remove("hidden");
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 // HAPUS
 async function hapusBarang(id) {
-  if (!auth.currentUser) return;
+  if (!isAdmin || !auth.currentUser) return;
 
-  const yakin = confirm("Yakin ingin menghapus barang ini?");
+  const yakin = confirm(
+    "Yakin ingin menghapus barang ini?"
+  );
+
   if (!yakin) return;
 
   try {
     await deleteDoc(doc(db, "inventaris", id));
     status("Barang berhasil dihapus!");
     await tampilkanBarang();
+
   } catch (error) {
     status("Gagal menghapus: " + error.message);
   }
 }
+
+// OTOMATIS TAMPILKAN DATA PENGUNJUNG
+tampilkanBarang();
 
 </script>
 </body>

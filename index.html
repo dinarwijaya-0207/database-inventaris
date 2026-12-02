@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Database Inventaris</title>
+<title>SIVENTA - Sistem Informasi Inventaris</title>
 
 <style>
 * {
@@ -17,45 +17,57 @@ body {
   font-family: Arial, sans-serif;
   background: #10131c;
   color: #f1f3f8;
-  padding: 20px;
+  padding: 18px;
 }
 
 .container {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 
 header {
-  margin: 20px 0 30px;
+  margin: 20px 0 25px;
 }
 
 header h1 {
   color: #d6b56d;
+  font-size: 27px;
   margin-bottom: 8px;
 }
 
-header p {
+header p, .small {
   color: #aab0c0;
+  font-size: 13px;
+}
+
+#roleInfo {
+  display: inline-block;
+  background: #30384b;
+  color: #e0c27f;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-top: 12px;
 }
 
 .card {
   background: #1b2030;
   padding: 20px;
   border-radius: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   border: 1px solid #30384b;
 }
 
 h2 {
   font-size: 18px;
-  margin-bottom: 16px;
   color: #d6b56d;
+  margin-bottom: 15px;
 }
 
 input, select {
   width: 100%;
   padding: 13px;
-  margin: 7px 0 12px;
+  margin: 7px 0 13px;
   border-radius: 8px;
   border: 1px solid #394258;
   background: #111624;
@@ -68,8 +80,13 @@ input:focus, select:focus {
   border-color: #d6b56d;
 }
 
+label {
+  font-size: 13px;
+  color: #c0c6d4;
+}
+
 button {
-  padding: 12px 16px;
+  padding: 11px 15px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -78,7 +95,7 @@ button {
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: .5;
   cursor: not-allowed;
 }
 
@@ -102,86 +119,119 @@ button:disabled {
 }
 
 #status, #loginStatus {
-  margin: 12px 0;
   color: #d6b56d;
   font-size: 13px;
+  margin-top: 12px;
   white-space: pre-wrap;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.stat {
+  background: #111624;
+  padding: 16px;
+  border: 1px solid #30384b;
+  border-radius: 10px;
+}
+
+.stat p {
+  color: #aab0c0;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.stat h3 {
+  font-size: 25px;
+  color: #e0c27f;
+}
+
+.search-area {
+  margin: 12px 0;
+}
+
+.search-area input {
+  border-color: #d6b56d;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .item {
   background: #111624;
   border: 1px solid #30384b;
-  padding: 15px;
+  padding: 16px;
   border-radius: 10px;
   margin-bottom: 12px;
 }
 
 .item h3 {
   color: #e0c27f;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  font-size: 17px;
 }
 
 .item p {
   color: #c0c6d4;
-  font-size: 14px;
-  margin: 5px 0;
+  font-size: 13px;
+  margin: 6px 0;
   overflow-wrap: anywhere;
 }
 
-.actions {
-  margin-top: 10px;
+.item .actions {
+  border-top: 1px solid #30384b;
+  margin-top: 12px;
+  padding-top: 10px;
 }
 
-.small {
-  color: #9da5b6;
-  font-size: 12px;
+.status-baik {
+  color: #72d99a !important;
 }
 
-#userInfo {
-  color: #aab0c0;
-  font-size: 13px;
-  margin-bottom: 10px;
+.status-ringan {
+  color: #f0c66e !important;
 }
 
-#roleInfo {
-  display: inline-block;
-  background: #30384b;
-  color: #e0c27f;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  margin: 12px 0;
+.status-berat {
+  color: #ff8181 !important;
 }
 
 .empty {
-  color: #aab0c0;
   text-align: center;
-  padding: 20px;
-}
-
-.search-box {
-  margin: 15px 0;
-}
-
-.search-box input {
-  margin: 0;
-  padding: 14px 15px;
-  border: 1px solid #d6b56d;
-}
-
-.search-info {
   color: #aab0c0;
-  font-size: 12px;
-  margin: 10px 0;
+  padding: 25px 10px;
 }
 
-@media(max-width: 480px) {
+.footer {
+  text-align: center;
+  color: #7f8799;
+  font-size: 12px;
+  padding: 15px;
+}
+
+@media(max-width:650px) {
   body {
     padding: 12px;
   }
 
   .card {
     padding: 15px;
+  }
+
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   header h1 {
@@ -195,22 +245,20 @@ button:disabled {
 <div class="container">
 
 <header>
-  <h1>DATABASE INVENTARIS</h1>
-  <p>Sistem pengelolaan data barang online</p>
+  <h1>SIVENTA</h1>
+  <p>Sistem Informasi Inventaris Barang</p>
   <div id="roleInfo">PENGUNJUNG</div>
 </header>
 
-<!-- AKSES LOGIN -->
+<!-- LOGIN -->
 <div class="card">
 
   <div id="visitorPanel">
     <h2>Akses Administrator</h2>
-
     <p class="small">
-      Pengunjung dapat melihat data inventaris tanpa login.
+      Pengunjung dapat melihat data inventaris.
       Login diperlukan untuk mengelola data.
     </p>
-
     <button class="primary" id="showLoginBtn">
       LOGIN ADMIN
     </button>
@@ -219,73 +267,92 @@ button:disabled {
   <div id="loginPanel" class="hidden">
     <h2>Login Administrator</h2>
 
-    <input
-      type="email"
-      id="email"
-      placeholder="Email"
-    >
+    <input type="email" id="email"
+      placeholder="Email" autocomplete="username">
 
-    <input
-      type="password"
-      id="password"
-      placeholder="Password"
-    >
+    <input type="password" id="password"
+      placeholder="Password" autocomplete="current-password">
 
-    <button class="primary" id="loginBtn">
-      LOGIN
-    </button>
-
-    <button class="secondary" id="cancelLoginBtn">
-      BATAL
-    </button>
+    <button class="primary" id="loginBtn">LOGIN</button>
+    <button class="secondary" id="cancelLoginBtn">BATAL</button>
 
     <p id="loginStatus"></p>
   </div>
 
   <div id="adminInfo" class="hidden">
     <h2>Administrator</h2>
-
-    <p id="userInfo"></p>
-
-    <button class="danger" id="logoutBtn">
-      LOGOUT
-    </button>
+    <p id="userInfo" class="small"></p>
+    <button class="danger" id="logoutBtn">LOGOUT</button>
   </div>
 
 </div>
 
-<!-- FORM TAMBAH DAN EDIT -->
+<!-- DASHBOARD -->
+<div class="card">
+  <h2>Dashboard Inventaris</h2>
+
+  <div class="dashboard">
+    <div class="stat">
+      <p>Total Perangkat</p>
+      <h3 id="totalPerangkat">0</h3>
+    </div>
+
+    <div class="stat">
+      <p>Total Jumlah</p>
+      <h3 id="totalJumlah">0</h3>
+    </div>
+
+    <div class="stat">
+      <p>Kondisi Baik</p>
+      <h3 id="totalBaik">0</h3>
+    </div>
+
+    <div class="stat">
+      <p>Perangkat Rusak</p>
+      <h3 id="totalRusak">0</h3>
+    </div>
+  </div>
+</div>
+
+<!-- FORM ADMIN -->
 <div id="adminPanel" class="card hidden">
 
-  <h2 id="formTitle">Tambah Barang</h2>
+  <h2 id="formTitle">Tambah Perangkat</h2>
 
   <form id="itemForm">
 
     <input type="hidden" id="editId">
 
-    <label>Nama Barang</label>
-    <input
-      id="namaBarang"
-      required
-      placeholder="Contoh: Meja"
-    >
+    <label>ID Perangkat / Kode Barang</label>
+    <input id="kodeBarang" required
+      placeholder="Contoh: INV001">
 
-    <label>Kode Barang</label>
-    <input
-      id="kodeBarang"
-      required
-      placeholder="Contoh: BRG001"
-    >
+    <label>Nama Perangkat</label>
+    <input id="namaBarang" required
+      placeholder="Contoh: Komputer">
 
-    <label>Stok</label>
-    <input
-      id="stok"
-      type="number"
-      min="0"
-      step="any"
-      required
-      placeholder="Jumlah stok"
-    >
+    <label>Jenis Perangkat</label>
+    <select id="jenisPerangkat" required>
+      <option value="">Pilih jenis perangkat</option>
+      <option value="Komputer">Komputer</option>
+      <option value="Router">Router</option>
+      <option value="Switch">Switch</option>
+      <option value="Access Point">Access Point</option>
+      <option value="Perangkat Lainnya">Perangkat Lainnya</option>
+    </select>
+
+    <label>Merek / Model</label>
+    <input id="merek" required
+      placeholder="Contoh: Lenovo">
+
+    <label>Jumlah</label>
+    <input id="stok" type="number"
+      min="0" step="any" required
+      placeholder="Masukkan jumlah">
+
+    <label>Lokasi</label>
+    <input id="lokasi" required
+      placeholder="Contoh: Lab TKJ">
 
     <label>Kondisi</label>
     <select id="kondisi" required>
@@ -295,26 +362,18 @@ button:disabled {
       <option value="Rusak Berat">Rusak Berat</option>
     </select>
 
-    <button
-      type="submit"
-      class="primary"
-      id="saveBtn"
-    >
-      SIMPAN BARANG
+    <button type="submit" class="primary" id="saveBtn">
+      SIMPAN DATA
     </button>
 
-    <button
-      type="button"
-      class="secondary hidden"
-      id="cancelBtn"
-    >
+    <button type="button" class="secondary hidden"
+      id="cancelBtn">
       BATAL EDIT
     </button>
 
   </form>
 
   <p id="status"></p>
-
 </div>
 
 <!-- DAFTAR INVENTARIS -->
@@ -322,33 +381,58 @@ button:disabled {
 
   <h2>Daftar Inventaris</h2>
 
-  <!-- SEARCH -->
-  <div class="search-box">
-    <input
-      type="search"
-      id="searchBarang"
-      placeholder="Cari nama atau kode barang..."
-    >
+  <!-- PENCARIAN -->
+  <div class="search-area">
+    <input type="search" id="searchBarang"
+      placeholder="Cari nama, ID, jenis, atau merek...">
   </div>
 
-  <p class="search-info" id="totalBarang">
-    Memuat data...
-  </p>
+  <!-- FILTER -->
+  <h2 style="font-size:15px">Filter Data</h2>
+
+  <div class="filter-grid">
+
+    <select id="filterJenis">
+      <option value="">Semua Jenis</option>
+      <option value="Komputer">Komputer</option>
+      <option value="Router">Router</option>
+      <option value="Switch">Switch</option>
+      <option value="Access Point">Access Point</option>
+      <option value="Perangkat Lainnya">Perangkat Lainnya</option>
+    </select>
+
+    <select id="filterLokasi">
+      <option value="">Semua Lokasi</option>
+    </select>
+
+    <select id="filterKondisi">
+      <option value="">Semua Kondisi</option>
+      <option value="Baik">Baik</option>
+      <option value="Rusak Ringan">Rusak Ringan</option>
+      <option value="Rusak Berat">Rusak Berat</option>
+    </select>
+
+  </div>
+
+  <p class="small" id="totalBarang">Memuat data...</p>
 
   <div id="listBarang"></div>
 
+</div>
+
+<div class="footer">
+  SIVENTA - Sistem Informasi Inventaris Barang
 </div>
 
 </div>
 
 <script type="module">
 
-// FIREBASE APP
+// FIREBASE
 import {
   initializeApp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-// FIREBASE AUTHENTICATION
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -356,7 +440,6 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// FIREBASE FIRESTORE
 import {
   getFirestore,
   collection,
@@ -364,9 +447,7 @@ import {
   getDocs,
   updateDoc,
   deleteDoc,
-  doc,
-  query,
-  orderBy
+  doc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // KONFIGURASI FIREBASE
@@ -386,7 +467,7 @@ const ADMIN_UIDS = [
   "096TWsS0BhZQ7DyJgCXUpAGghzT2"
 ];
 
-// INISIALISASI FIREBASE
+// INISIALISASI
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -397,10 +478,16 @@ const $ = id => document.getElementById(id);
 
 let isAdmin = false;
 let semuaBarang = [];
+let sedangMemuat = false;
 
-// PESAN STATUS
+// PESAN
 function status(pesan) {
   $("status").textContent = pesan;
+}
+
+// FORMAT ANGKA
+function angka(nilai) {
+  return Number(nilai || 0).toLocaleString("id-ID");
 }
 
 // TAMPILAN PENGUNJUNG
@@ -408,7 +495,6 @@ function tampilkanPengunjung() {
   isAdmin = false;
 
   $("roleInfo").textContent = "PENGUNJUNG";
-
   $("visitorPanel").classList.remove("hidden");
   $("loginPanel").classList.add("hidden");
   $("adminInfo").classList.add("hidden");
@@ -422,35 +508,32 @@ function tampilkanAdmin(user) {
   isAdmin = true;
 
   $("roleInfo").textContent = "ADMINISTRATOR";
-
   $("visitorPanel").classList.add("hidden");
   $("loginPanel").classList.add("hidden");
   $("adminInfo").classList.remove("hidden");
   $("adminPanel").classList.remove("hidden");
 
   $("userInfo").textContent =
-    "Login sebagai: " + user.email;
+    "Login sebagai: " + (user.email || "Administrator");
 
   tampilkanHasilPencarian();
 }
 
-// MEMBUKA LOGIN
+// BUKA LOGIN
 $("showLoginBtn").addEventListener("click", () => {
   $("loginPanel").classList.remove("hidden");
   $("visitorPanel").classList.add("hidden");
-
   $("loginStatus").textContent = "";
 });
 
-// MEMBATALKAN LOGIN
+// BATAL LOGIN
 $("cancelLoginBtn").addEventListener("click", () => {
   $("loginPanel").classList.add("hidden");
   $("visitorPanel").classList.remove("hidden");
 });
 
-// LOGIN ADMIN
+// LOGIN
 $("loginBtn").addEventListener("click", async () => {
-
   const email = $("email").value.trim();
   const password = $("password").value;
 
@@ -464,226 +547,293 @@ $("loginBtn").addEventListener("click", async () => {
   $("loginStatus").textContent = "Memproses login...";
 
   try {
-
     const hasil = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
+      auth, email, password
     );
 
     if (!ADMIN_UIDS.includes(hasil.user.uid)) {
-
       await signOut(auth);
 
       $("loginStatus").textContent =
         "Akun ini belum terdaftar sebagai administrator.";
-
     }
 
   } catch (error) {
-
     $("loginStatus").textContent =
       "Login gagal: " + error.message;
-
   } finally {
-
     $("loginBtn").disabled = false;
-
   }
-
 });
 
-// STATUS AUTENTIKASI
+// STATUS LOGIN
 onAuthStateChanged(auth, user => {
-
   if (user && ADMIN_UIDS.includes(user.uid)) {
-
     tampilkanAdmin(user);
-
   } else {
-
     tampilkanPengunjung();
-
   }
-
 });
 
 // LOGOUT
 $("logoutBtn").addEventListener("click", async () => {
-
   try {
-
     await signOut(auth);
     $("password").value = "";
     resetForm();
-
   } catch (error) {
-
     status("Gagal logout: " + error.message);
-
   }
-
 });
 
 // RESET FORM
 function resetForm() {
-
   $("itemForm").reset();
-
   $("editId").value = "";
-
-  $("formTitle").textContent = "Tambah Barang";
-
-  $("saveBtn").textContent = "SIMPAN BARANG";
-
+  $("formTitle").textContent = "Tambah Perangkat";
+  $("saveBtn").textContent = "SIMPAN DATA";
   $("cancelBtn").classList.add("hidden");
-
 }
 
 $("cancelBtn").addEventListener("click", resetForm);
 
-// MENAMBAHKAN DAN MEMPERBARUI DATA
-$("itemForm").addEventListener("submit", async e => {
-
-  e.preventDefault();
-
-  if (!isAdmin || !auth.currentUser) return;
-
-  const data = {
-    NamaBarang: $("namaBarang").value.trim(),
+// VALIDASI DATA
+function ambilDataForm() {
+  return {
     KodeBarang: $("kodeBarang").value.trim(),
+    NamaBarang: $("namaBarang").value.trim(),
+    JenisPerangkat: $("jenisPerangkat").value,
+    Merek: $("merek").value.trim(),
     Stok: Number($("stok").value),
+    Lokasi: $("lokasi").value.trim(),
     Kondisi: $("kondisi").value
   };
+}
+
+// SIMPAN DAN UPDATE
+$("itemForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!isAdmin || !auth.currentUser) {
+    status("Silakan login sebagai administrator.");
+    return;
+  }
+
+  const data = ambilDataForm();
 
   if (
-    !data.NamaBarang ||
     !data.KodeBarang ||
+    !data.NamaBarang ||
+    !data.JenisPerangkat ||
+    !data.Merek ||
+    !data.Lokasi ||
     !data.Kondisi ||
     !Number.isFinite(data.Stok) ||
     data.Stok < 0
   ) {
-
-    status("Periksa kembali data barang.");
-
+    status("Periksa kembali seluruh data.");
     return;
-
   }
 
+  // Cek kode barang ganda
   const editId = $("editId").value;
+
+  const kodeGanda = semuaBarang.some(item =>
+    item.data.KodeBarang?.toLowerCase() ===
+      data.KodeBarang.toLowerCase() &&
+    item.id !== editId
+  );
+
+  if (kodeGanda) {
+    status("Kode perangkat sudah digunakan.");
+    return;
+  }
 
   $("saveBtn").disabled = true;
 
   try {
-
     if (editId) {
-
       await updateDoc(
         doc(db, "inventaris", editId),
         data
       );
 
       status("Data berhasil diperbarui!");
-
     } else {
-
       await addDoc(barangRef, data);
-
-      status("Barang berhasil ditambahkan!");
-
+      status("Data berhasil ditambahkan!");
     }
 
     resetForm();
-
     await tampilkanBarang();
 
   } catch (error) {
-
     status("Gagal menyimpan: " + error.message);
-
   } finally {
-
     $("saveBtn").disabled = false;
-
   }
-
 });
 
-// PENCARIAN BARANG
-$("searchBarang").addEventListener("input", () => {
+// SEARCH DAN FILTER
+$("searchBarang").addEventListener(
+  "input", tampilkanHasilPencarian
+);
 
-  tampilkanHasilPencarian();
+$("filterJenis").addEventListener(
+  "change", tampilkanHasilPencarian
+);
 
-});
+$("filterLokasi").addEventListener(
+  "change", tampilkanHasilPencarian
+);
 
-// MENAMPILKAN HASIL PENCARIAN
+$("filterKondisi").addEventListener(
+  "change", tampilkanHasilPencarian
+);
+
+// MEMPERBARUI PILIHAN LOKASI
+function perbaruiFilterLokasi() {
+  const filter = $("filterLokasi");
+  const pilihanLama = filter.value;
+
+  const lokasi = [
+    ...new Set(
+      semuaBarang
+        .map(item => item.data.Lokasi)
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b));
+
+  filter.innerHTML = "";
+
+  const semua = document.createElement("option");
+  semua.value = "";
+  semua.textContent = "Semua Lokasi";
+  filter.appendChild(semua);
+
+  lokasi.forEach(nama => {
+    const option = document.createElement("option");
+    option.value = nama;
+    option.textContent = nama;
+    filter.appendChild(option);
+  });
+
+  if (lokasi.includes(pilihanLama)) {
+    filter.value = pilihanLama;
+  }
+}
+
+// DASHBOARD
+function perbaruiDashboard() {
+  const totalPerangkat = semuaBarang.length;
+
+  const totalJumlah = semuaBarang.reduce(
+    (total, item) =>
+      total + Number(item.data.Stok || 0), 0
+  );
+
+  const baik = semuaBarang.filter(
+    item => item.data.Kondisi === "Baik"
+  ).length;
+
+  const rusak = semuaBarang.filter(
+    item =>
+      item.data.Kondisi === "Rusak Ringan" ||
+      item.data.Kondisi === "Rusak Berat"
+  ).length;
+
+  $("totalPerangkat").textContent =
+    angka(totalPerangkat);
+
+  $("totalJumlah").textContent =
+    angka(totalJumlah);
+
+  $("totalBaik").textContent =
+    angka(baik);
+
+  $("totalRusak").textContent =
+    angka(rusak);
+}
+
+// PENCARIAN DAN FILTER
 function tampilkanHasilPencarian() {
-
   const kataKunci = $("searchBarang").value
-    .toLowerCase()
-    .trim();
+    .toLowerCase().trim();
 
-  const hasilFilter = semuaBarang.filter(item => {
+  const jenis = $("filterJenis").value;
+  const lokasi = $("filterLokasi").value;
+  const kondisi = $("filterKondisi").value;
 
-    const nama = (item.data.NamaBarang || "")
-      .toLowerCase();
+  const hasil = semuaBarang.filter(item => {
+    const data = item.data;
 
-    const kode = (item.data.KodeBarang || "")
-      .toLowerCase();
+    const teks = [
+      data.KodeBarang,
+      data.NamaBarang,
+      data.JenisPerangkat,
+      data.Merek,
+      data.Lokasi,
+      data.Kondisi
+    ].join(" ").toLowerCase();
 
-    return nama.includes(kataKunci) ||
-           kode.includes(kataKunci);
-
+    return (
+      teks.includes(kataKunci) &&
+      (!jenis || data.JenisPerangkat === jenis) &&
+      (!lokasi || data.Lokasi === lokasi) &&
+      (!kondisi || data.Kondisi === kondisi)
+    );
   });
 
   $("listBarang").innerHTML = "";
 
   $("totalBarang").textContent =
-    "Menampilkan " + hasilFilter.length +
-    " dari " + semuaBarang.length + " barang";
+    "Menampilkan " + hasil.length +
+    " dari " + semuaBarang.length + " perangkat";
 
-  if (hasilFilter.length === 0) {
-
+  if (hasil.length === 0) {
     $("listBarang").innerHTML =
-      '<p class="empty">Barang tidak ditemukan.</p>';
-
+      '<p class="empty">Data perangkat tidak ditemukan.</p>';
     return;
-
   }
 
-  hasilFilter.forEach(item => {
-
+  hasil.forEach(item => {
     const data = item.data;
-    const id = item.id;
-
     const div = document.createElement("div");
+
     div.className = "item";
 
     const judul = document.createElement("h3");
     judul.textContent = data.NamaBarang || "-";
 
-    const kode = document.createElement("p");
-    kode.textContent =
-      "Kode: " + (data.KodeBarang || "-");
+    const fields = [
+      ["ID Perangkat", data.KodeBarang],
+      ["Jenis Perangkat", data.JenisPerangkat],
+      ["Merek / Model", data.Merek],
+      ["Jumlah", data.Stok ?? 0],
+      ["Lokasi", data.Lokasi],
+      ["Kondisi", data.Kondisi]
+    ];
 
-    const stok = document.createElement("p");
-    stok.textContent =
-      "Stok: " + (data.Stok ?? 0);
+    div.appendChild(judul);
 
-    const kondisi = document.createElement("p");
-    kondisi.textContent =
-      "Kondisi: " + (data.Kondisi || "-");
+    fields.forEach(([label, value]) => {
+      const p = document.createElement("p");
+      p.textContent = label + ": " +
+        (value ?? "-");
+      if (label === "Kondisi") {
+        if (value === "Baik") {
+          p.classList.add("status-baik");
+        } else if (value === "Rusak Ringan") {
+          p.classList.add("status-ringan");
+        } else if (value === "Rusak Berat") {
+          p.classList.add("status-berat");
+        }
+      }
+      div.appendChild(p);
+    });
 
-    div.append(
-      judul,
-      kode,
-      stok,
-      kondisi
-    );
-
-    // TOMBOL KHUSUS ADMIN
+    // TOMBOL ADMIN
     if (isAdmin) {
-
       const actions = document.createElement("div");
       actions.className = "actions";
 
@@ -692,9 +842,7 @@ function tampilkanHasilPencarian() {
       edit.textContent = "EDIT";
 
       edit.addEventListener("click", () => {
-
-        editBarang(id, data);
-
+        editBarang(item.id, data);
       });
 
       const hapus = document.createElement("button");
@@ -702,114 +850,98 @@ function tampilkanHasilPencarian() {
       hapus.textContent = "HAPUS";
 
       hapus.addEventListener("click", () => {
-
-        hapusBarang(id);
-
+        hapusBarang(item.id);
       });
 
       actions.append(edit, hapus);
-
       div.appendChild(actions);
-
     }
 
     $("listBarang").appendChild(div);
-
   });
-
 }
 
-// MEMBACA DATA DARI FIREBASE
+// MEMBACA DATA FIREBASE
 async function tampilkanBarang() {
+  if (sedangMemuat) return;
 
-  $("listBarang").innerHTML = "Memuat data...";
+  sedangMemuat = true;
+  $("listBarang").textContent = "Memuat data...";
 
   try {
-
-    const hasil = await getDocs(
-      query(barangRef, orderBy("NamaBarang"))
-    );
+    const hasil = await getDocs(barangRef);
 
     semuaBarang = hasil.docs.map(dokumen => ({
-
       id: dokumen.id,
       data: dokumen.data()
-
     }));
 
+    // Urutkan berdasarkan nama di browser
+    semuaBarang.sort((a, b) =>
+      (a.data.NamaBarang || "").localeCompare(
+        b.data.NamaBarang || ""
+      )
+    );
+
+    perbaruiDashboard();
+    perbaruiFilterLokasi();
     tampilkanHasilPencarian();
 
   } catch (error) {
-
     $("listBarang").textContent =
       "Gagal mengambil data: " + error.message;
-
+  } finally {
+    sedangMemuat = false;
   }
-
 }
 
-// EDIT BARANG
+// EDIT DATA
 function editBarang(id, data) {
-
   if (!isAdmin) return;
 
   $("editId").value = id;
+  $("kodeBarang").value = data.KodeBarang || "";
+  $("namaBarang").value = data.NamaBarang || "";
+  $("jenisPerangkat").value =
+    data.JenisPerangkat || "";
+  $("merek").value = data.Merek || "";
+  $("stok").value = data.Stok ?? 0;
+  $("lokasi").value = data.Lokasi || "";
+  $("kondisi").value = data.Kondisi || "";
 
-  $("namaBarang").value =
-    data.NamaBarang || "";
-
-  $("kodeBarang").value =
-    data.KodeBarang || "";
-
-  $("stok").value =
-    data.Stok ?? 0;
-
-  $("kondisi").value =
-    data.Kondisi || "";
-
-  $("formTitle").textContent = "Edit Barang";
-
-  $("saveBtn").textContent = "UPDATE BARANG";
-
+  $("formTitle").textContent = "Ubah Data Perangkat";
+  $("saveBtn").textContent = "UPDATE DATA";
   $("cancelBtn").classList.remove("hidden");
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-
 }
 
-// HAPUS BARANG
+// HAPUS DATA
 async function hapusBarang(id) {
-
   if (!isAdmin || !auth.currentUser) return;
 
   const yakin = confirm(
-    "Yakin ingin menghapus barang ini?"
+    "Yakin ingin menghapus data perangkat ini?"
   );
 
   if (!yakin) return;
 
   try {
+    await deleteDoc(doc(db, "inventaris", id));
 
-    await deleteDoc(
-      doc(db, "inventaris", id)
-    );
-
-    status("Barang berhasil dihapus!");
+    status("Data berhasil dihapus!");
 
     await tampilkanBarang();
 
   } catch (error) {
-
     status("Gagal menghapus: " + error.message);
-
   }
-
 }
 
-// MEMUAT DATA AWAL
+// MUAT DATA AWAL
 tampilkanBarang();
 
 </script>
